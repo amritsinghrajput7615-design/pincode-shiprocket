@@ -7,8 +7,12 @@ const app = express();
 app.use(express.json());
 
 // Allow only your Shopify store domain in production
+const allowedOrigins = process.env.ALLOWED_ORIGINS
+  ? process.env.ALLOWED_ORIGINS.split(",")
+  : [];
+
 app.use(cors({
-  origin: process.env.SHOPIFY_DOMAIN || '*',
+  origin: allowedOrigins
 }));
 
 app.use('/api', pincodeRoutes);

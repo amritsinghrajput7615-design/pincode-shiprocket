@@ -1,3 +1,4 @@
 .env
 test-pincode.js
 test-sr.js
+node_modules/
