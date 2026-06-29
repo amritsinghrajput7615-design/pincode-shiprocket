@@ -13,5 +13,5 @@ module.exports = {
   SR_EMAIL: process.env.SR_EMAIL,
   SR_PASSWORD: process.env.SR_PASSWORD,
   WAREHOUSE_PINCODE: process.env.WAREHOUSE_PINCODE,
-  SHOPIFY_DOMAIN: process.env.SHOPIFY_DOMAIN,
+  ALLOWED_ORIGINS: process.env.ALLOWED_ORIGINS,
 };
