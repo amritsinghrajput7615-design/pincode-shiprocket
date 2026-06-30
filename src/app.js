@@ -7,14 +7,12 @@ const app = express();
 app.use(express.json());
 
 // Allow only your Shopify store domain in production
-const allowedOrigins = process.env.ALLOWED_ORIGINS
-  ? process.env.ALLOWED_ORIGINS.split(",")
-  : [];
-
 app.use(cors({
-  origin: allowedOrigins
+  origin: [
+    "https://celfcare.in",
+    "https://celfcare-2.myshopify.com"  // keep this too for dev
+  ]
 }));
-
 app.use('/api', pincodeRoutes);
 
 // Health check
