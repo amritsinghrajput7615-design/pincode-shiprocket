@@ -1,7 +1,8 @@
 const { checkServiceability } = require('../services/shiprocketService');
 
 async function checkPincode(req, res) {
-  const { pincode, weight, cod } = req.query;
+  const { weight, cod } = req.query;
+  const pincode = req.query.pincode || req.query.pin;
 
   try {
     const result = await checkServiceability(
