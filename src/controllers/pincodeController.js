@@ -13,6 +13,7 @@ async function checkPincode(req, res) {
     if (!result.serviceable) {
       return res.json({
         serviceable: false,
+        available: false,
         message: 'Delivery not available at this pincode',
       });
     }
@@ -28,8 +29,10 @@ async function checkPincode(req, res) {
 
     return res.json({
       serviceable: true,
+      available: true,
       courier: result.courier,
       etd: etdFormatted,
+      eta: etdFormatted,
       estimatedDays: result.estimatedDays,
       message: `Delivery by ${etdFormatted} via ${result.courier}`,
     });
