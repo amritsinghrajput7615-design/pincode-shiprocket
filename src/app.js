@@ -8,7 +8,7 @@ app.use(express.json());
 
 // Allow only your Shopify store domain in production
 app.use(cors());
-app.use('/api', pincodeRoutes);
+app.use('/', pincodeRoutes);
 
 // Health check
 app.get('/', (req, res) => res.json({ status: 'ok' }));
